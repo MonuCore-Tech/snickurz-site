@@ -1,0 +1,33 @@
+# Monday-morning email to Snickurz fans (GHL) listing any free tool
+# released on GitHub in the past 7 days. Quiet weeks send nothing.
+# Run it by hand from the Actions tab to send a test to one email.
+name: Weekly fan roundup
+on:
+  schedule:
+    - cron: '13 13 * * 1'   # Mondays, 8:13 AM Eastern (9:13 during daylight time)
+  workflow_dispatch:
+    inputs:
+      test_email:
+        description: Send only to this fan's email (clear it to send to everyone)
+        required: false
+        default: snickurz@aol.com
+      days:
+        description: How many days back to look for releases
+        required: false
+        default: '7'
+permissions:
+  contents: read
+jobs:
+  roundup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Email fans about this week's releases
+        env:
+          GHL_TOKEN: ${{ secrets.GHL_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
+          TEST_EMAIL: ${{ inputs.test_email }}
+          DAYS: ${{ inputs.days }}
+        run: python scripts/weekly_roundup.py
