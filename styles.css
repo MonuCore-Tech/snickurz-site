@@ -1,324 +1,287 @@
-/* snickurz.com — Stone & Serif
-   Palette: limestone #EFEBE4, slate #3E4A52, bronze #9A7B4F.
-   Bronze is used only for large type (1.5rem+), rules, and underlines.
-   Type: Cormorant Garamond (headings), Source Serif 4 (body). Both self-hosted, SIL OFL 1.1. */
+/* snickurz.com — Blueprint
+   Near-white paper, blueprint-blue grid, heavy black type, one blue accent.
+   Type: Poppins (self-hosted, SIL OFL 1.1, see fonts/OFL-Poppins.txt). */
 
-@font-face {
-  font-family: "Cormorant Garamond";
-  src: url("fonts/cormorant-garamond-400-normal.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Cormorant Garamond";
-  src: url("fonts/cormorant-garamond-500-normal.woff2") format("woff2");
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Cormorant Garamond";
-  src: url("fonts/cormorant-garamond-600-normal.woff2") format("woff2");
-  font-weight: 600;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Source Serif 4";
-  src: url("fonts/source-serif-4-latin-wght-normal.woff2") format("woff2-variations");
-  font-weight: 200 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Source Serif 4";
-  src: url("fonts/source-serif-4-latin-wght-italic.woff2") format("woff2-variations");
-  font-weight: 200 900;
-  font-style: italic;
-  font-display: swap;
-}
+@font-face { font-family: "Poppins"; src: url("fonts/poppins-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Poppins"; src: url("fonts/poppins-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Poppins"; src: url("fonts/poppins-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Poppins"; src: url("fonts/poppins-latin-800-normal.woff2") format("woff2"); font-weight: 800; font-style: normal; font-display: swap; }
 
 :root {
-  --limestone: #EFEBE4;
-  --slate: #3E4A52;
-  --bronze: #9A7B4F;
-  --display: "Cormorant Garamond", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
-  --body: "Source Serif 4", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-  --measure: 44rem;
-  --wide: 58rem;
+  --paper: #F5F7FA;
+  --white: #FFFFFF;
+  --ink: #0E1621;
+  --muted: #4A5563;
+  --blue: #1F5FBF;
+  --blue-dark: #174A96;
+  --line: #DCE3EC;
+  --grid-fine: rgba(31, 95, 191, 0.07);
+  --grid-major: rgba(31, 95, 191, 0.12);
+  --font: "Poppins", "Avenir Next", "Helvetica Neue", Arial, sans-serif;
   color-scheme: light;
 }
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
+*, *::before, *::after { box-sizing: border-box; }
 
-html {
-  font-size: 100%;
-  -webkit-text-size-adjust: 100%;
-}
+html { -webkit-text-size-adjust: 100%; }
 
 body {
   margin: 0;
-  min-height: 100vh;
-  font-family: var(--body);
-  font-weight: 400;
-  font-size: 1.125rem;
-  line-height: 1.55;
-  color: var(--slate);
-  background: var(--limestone);
+  font-family: var(--font);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--white);
 }
 
-img {
-  max-width: 100%;
-  height: auto;
-  display: block;
-}
-
-a {
-  color: var(--slate);
-  text-decoration-color: var(--bronze);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.18em;
-}
-
-a:hover {
-  text-decoration-thickness: 2px;
-}
+a { color: inherit; }
 
 a:focus-visible {
-  outline: 2px solid var(--bronze);
+  outline: 3px solid var(--blue);
   outline-offset: 3px;
+  border-radius: 6px;
 }
 
-::selection {
-  background: var(--slate);
-  color: var(--limestone);
-}
-
-.page {
-  width: min(100%, var(--wide));
+.wrap {
+  width: min(100%, 72rem);
   margin: 0 auto;
-  padding: 3.25rem 1.5rem 3.5rem;
+  padding: 0 1.5rem;
+}
+
+/* ----- Top bar ----- */
+
+.nav {
+  background: var(--ink);
+  color: var(--white);
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 4rem;
+}
+
+.wordmark {
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+}
+
+.nav nav {
+  display: flex;
+  gap: 1.75rem;
+}
+
+.nav nav a {
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  opacity: 0.85;
+}
+
+.nav nav a:hover { opacity: 1; text-decoration: underline; text-underline-offset: 0.3em; }
+
+/* ----- Hero: blueprint grid ----- */
+
+.hero {
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(var(--grid-major) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-major) 1px, transparent 1px),
+    linear-gradient(var(--grid-fine) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-fine) 1px, transparent 1px);
+  background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;
+  background-position: center;
+  border-bottom: 1px solid var(--line);
+  padding: clamp(4rem, 11vw, 7.5rem) 0;
   text-align: center;
 }
 
-/* ----- Wordmark ----- */
-
-.brand {
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.35rem;
-  color: var(--slate);
-  text-decoration: none;
-}
-
-.brand:hover {
-  text-decoration: none;
-}
-
-.brand:focus-visible {
-  border-radius: 0.25rem;
-}
-
-.brand-name-svg {
-  width: min(16.5rem, 78vw);
-  height: auto;
-  display: block;
-  overflow: visible;
-}
-
-.brand-flourish {
-  width: min(13.5rem, 64vw);
-  height: auto;
-  display: block;
-  margin-top: 0.15rem;
-}
-
-/* ----- Mission ----- */
-
-.mission {
-  margin: 2.75rem auto 0;
-  max-width: var(--measure);
-}
-
-.mission h1 {
+.hero h1 {
   margin: 0;
-  font-family: var(--display);
-  font-weight: 500;
-  font-size: clamp(2rem, 4.6vw, 2.7rem);
-  line-height: 1.18;
+  font-weight: 800;
+  font-size: clamp(3rem, 12vw, 7.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+}
+
+.dim {
+  position: relative;
+  width: min(80%, 34rem);
+  height: 18px;
+  margin: 1.5rem auto 0;
+  border-left: 3px solid var(--blue);
+  border-right: 3px solid var(--blue);
+}
+
+.dim::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 7.5px;
+  border-top: 3px solid var(--blue);
+}
+
+/* ----- Sections ----- */
+
+.block {
+  padding: clamp(3.5rem, 8vw, 5.5rem) 0;
+  text-align: center;
+}
+
+.block-alt { background: var(--paper); }
+
+.block h2 {
+  margin: 0 0 2.5rem;
+  font-weight: 800;
+  font-size: clamp(2rem, 5vw, 2.75rem);
+  line-height: 1.1;
   letter-spacing: -0.01em;
-  color: var(--slate);
 }
 
-.lede {
-  margin: 1.15rem 0 0;
-  font-family: var(--body);
-  font-size: clamp(1.15rem, 2vw, 1.35rem);
-  font-weight: 400;
-  line-height: 1.4;
-  color: var(--slate);
-}
+.accent { color: var(--blue); }
 
-/* ----- Tools ----- */
-
-.tools {
+.grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.15rem;
-  margin: 2.75rem 0 0;
-  text-align: center;
+  gap: 1.5rem;
 }
 
+/* ----- Cards ----- */
+
 .card {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
-  margin: 0;
-  padding: 1.75rem 1.15rem 1.55rem;
-  border: 1px solid color-mix(in srgb, var(--slate) 42%, var(--limestone));
-  border-radius: 0.7rem;
-  background: transparent;
-  min-height: 100%;
-  color: inherit;
+  padding: 2.5rem 1.5rem 1.75rem;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  box-shadow: 0 1px 2px rgba(14, 22, 33, 0.04), 0 8px 24px rgba(14, 22, 33, 0.06);
   text-decoration: none;
+  color: inherit;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
 a.card:hover {
-  border-color: var(--bronze);
-  text-decoration: none;
+  transform: translateY(-3px);
+  box-shadow: 0 2px 4px rgba(14, 22, 33, 0.06), 0 14px 32px rgba(14, 22, 33, 0.1);
 }
 
-a.card:focus-visible {
-  outline: 2px solid var(--bronze);
-  outline-offset: 3px;
+.card-biz { padding-top: 2rem; }
+
+.tag {
+  position: absolute;
+  top: -0.8rem;
+  right: 1rem;
+  padding: 0.2rem 0.75rem;
+  border-radius: 0.35rem;
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+  color: var(--white);
 }
 
-.card-icon {
-  width: 5.6rem;
-  height: 5.6rem;
-  margin: 0.15rem 0 1.15rem;
-  color: var(--slate);
+.tag-free { background: var(--blue); }
+.tag-soon { background: var(--ink); }
+
+.icon {
+  width: 4.5rem;
+  height: 4.5rem;
+  margin-bottom: 1rem;
+  color: var(--blue);
 }
 
-.card h2 {
+.card h3 {
   margin: 0;
-  font-family: var(--display);
-  font-weight: 500;
-  font-size: 1.45rem;
+  font-weight: 800;
+  font-size: 1.15rem;
   line-height: 1.25;
-  color: var(--slate);
+  letter-spacing: 0.01em;
 }
 
 .card p {
-  margin: 0.7rem 0 0;
-  font-size: 1rem;
-  line-height: 1.45;
-  color: var(--slate);
-  max-width: 16.5rem;
+  flex: 1;
+  margin: 0.75rem 0 1.5rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+  max-width: 19rem;
 }
 
-.card .status {
-  margin-top: 0.55rem;
-  font-style: italic;
+/* ----- Pill buttons ----- */
+
+.btn {
+  display: inline-block;
+  padding: 0.7rem 1.6rem;
+  border-radius: 999px;
+  background: var(--blue);
+  color: var(--white);
+  font-weight: 700;
+  font-size: 0.9rem;
+  white-space: nowrap;
 }
 
-.card .cta {
-  margin-top: 0.7rem;
-  font-style: italic;
-  text-decoration: underline;
-  text-decoration-color: var(--bronze);
-  text-underline-offset: 0.18em;
+a.card:hover .btn { background: var(--blue-dark); }
+
+.btn-off {
+  background: var(--line);
+  color: var(--muted);
 }
 
-a.card:hover .cta {
-  text-decoration-thickness: 2px;
+.btn-line {
+  background: transparent;
+  color: var(--blue);
+  border: 2px solid var(--blue);
+  padding: calc(0.7rem - 2px) calc(1.6rem - 2px);
 }
 
-/* ----- Donations & footer ----- */
+a.card:hover .btn-line { background: var(--blue); color: var(--white); }
 
-.donations {
-  margin: 2.85rem 0 0;
-  font-family: var(--display);
-  font-weight: 500;
-  font-size: 1.7rem;
-  line-height: 1.3;
-  color: var(--bronze);
+/* ----- Footer ----- */
+
+.foot {
+  background: var(--ink);
+  color: rgba(255, 255, 255, 0.75);
+  padding: 3rem 0;
+  text-align: center;
+  font-size: 0.9rem;
 }
 
-.rule {
-  width: min(100%, 28rem);
-  height: 1px;
-  margin: 2.1rem auto 1.5rem;
-  border: 0;
-  background: color-mix(in srgb, var(--bronze) 70%, var(--slate));
-  opacity: 0.55;
+.foot p { margin: 0 0 0.9rem; }
+
+.foot-links {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
 }
 
-.contributor,
-.credit {
-  margin: 0 auto;
-  max-width: 32rem;
+.foot-links a {
+  color: var(--white);
+  font-weight: 700;
   font-size: 1.05rem;
-  line-height: 1.5;
-  color: var(--slate);
+  text-decoration: none;
 }
 
-.credit {
-  margin-top: 1.15rem;
-  font-size: 0.98rem;
-  font-style: italic;
-}
+.foot-links a:hover { text-decoration: underline; text-underline-offset: 0.3em; }
+
+.foot-small { font-size: 0.8rem; opacity: 0.7; margin-bottom: 0; }
 
 /* ----- Responsive ----- */
 
-@media (max-width: 720px) {
-  .page {
-    padding: 2.25rem 1.15rem 2.75rem;
-  }
-
-  .tools {
+@media (max-width: 860px) {
+  .grid {
     grid-template-columns: 1fr;
-    max-width: 22rem;
-    margin-left: auto;
-    margin-right: auto;
-    gap: 1rem;
-  }
-
-  .donations {
-    font-size: 1.5rem;
+    max-width: 26rem;
+    margin: 0 auto;
+    gap: 2rem;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  a.card {
-    transition: none;
-  }
-}
-
-/* ----- Section titles (added for snickurz.com) ----- */
-.section-title {
-  font-family: var(--display);
-  font-weight: 500;
-  font-size: 1.75rem;
-  color: var(--bronze);
-  margin: 3rem 0 0.25rem;
-}
-.section-note {
-  margin: 0 auto 0.5rem;
-  max-width: var(--measure);
-  font-style: italic;
-}
-
-.donations a {
-  white-space: nowrap;
+  .card { transition: none; }
+  a.card:hover { transform: none; }
 }

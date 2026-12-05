@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="MonuFree">
-  <rect width="64" height="64" rx="10" fill="#EFEBE4"/>
-  <!-- Small chiseled tablet with the wordmark flourish -->
-  <path d="M18 52 V26 C18 16, 46 16, 46 26 V52 Z" fill="none" stroke="#3E4A52" stroke-width="1.8" stroke-linejoin="round"/>
-  <path d="M22 36 C29 36.5, 32 39.5, 32 42.5 C32 39.5, 35 36.5, 42 36" fill="none" stroke="#3E4A52" stroke-width="1.5" stroke-linecap="round"/>
-  <path d="M24 36.8 C29.5 37.2, 31.4 39.6, 32 41.6 C32.6 39.6, 34.5 37.2, 40 36.8" fill="#EFEBE4" stroke="#3E4A52" stroke-width="0.6"/>
-</svg>
