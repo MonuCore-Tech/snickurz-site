@@ -318,3 +318,7 @@ a.card:hover .cta {
   max-width: var(--measure);
   font-style: italic;
 }
+
+.donations a {
+  white-space: nowrap;
+}
