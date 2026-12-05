@@ -125,6 +125,15 @@ a:focus-visible {
   border-top: 3px solid var(--blue);
 }
 
+.tagline {
+  margin: 1.25rem 0 0;
+  font-weight: 700;
+  font-size: clamp(1rem, 2.5vw, 1.35rem);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--blue);
+}
+
 /* ----- Sections ----- */
 
 .block {
